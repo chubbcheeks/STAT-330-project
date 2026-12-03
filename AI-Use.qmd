@@ -1,19 +1,44 @@
 ---
-title: "AI-Use"
-format: html
-editor: visual
+title: "AI Use and Verification"
+description: "A concise record of AI-supported work on this project."
+author: "Replace with all group members' names"
 ---
 
-## Preliminary disclosure
+This page is a work log, not a second report. Short bullets are welcome. It is separate from the final case study and does not count toward the 750 to 1,000 word range.
 
-We used AI to help find a dataset, develop R code, and proofread our explanations. We are responsible for checking its suggestions.
+## Starting point
 
-## Proposed extension
+**AI system and date:** Replace.
 
-We plan to extend our baseline model by adding average product rating, review count, and product category as predictors of product sales volume. We will also investigate whether a log transformation improves the model.
+**Before using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.**
 
-## Planned verification checks
+## Substantive prompts
 
-1.  Check the data joins and product-level summaries for duplicate records or inflated sales counts. Manually compare sales totals, average ratings, and review counts for several products against the original data.
+Paste the exact prompts that shaped the extension. Include the customized extension-selection prompt from the checkpoint and any important implementation follow-ups. Delete unused prompt blocks.
 
-2.  Check model diagnostics, including residual plots, to assess linearity and constant variance. Compare the baseline and extended models and verify that our written conclusions match the R output.
+> Replace with an exact prompt.
+
+> Replace with another exact prompt, if needed.
+
+## My decisions
+
+- **Accepted:** What useful advice did you use?
+- **Changed:** What did you adapt to fit your data or goals?
+- **Rejected or corrected:** What advice was unsuitable, unnecessary, or wrong?
+
+**Connection to the final case study:** Identify where the extension's method and result appear on the final page and how they strengthen the course-based analysis.
+
+## Independent verification
+
+1. **Check and result:** Replace with an official source, diagnostic, simulation, manual calculation, comparison with a known method, or another suitable check.
+2. **Check and result:** Replace with a different check and what you learned.
+
+Link or cite verification sources where appropriate. A second AI response does not count as independent verification.
+
+## Remaining limitation
+
+**State one important uncertainty, failure mode, or limitation that remains.**
+
+## Other AI use, if any
+
+**Briefly disclose earlier debugging, proofreading, or other AI assistance. Write “None” if there was no other use.**
