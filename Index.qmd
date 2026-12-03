@@ -1,7 +1,7 @@
 ---
-title: "Replace with a specific, informative title"
-subtitle: "Replace with one sentence that tells readers why the question matters"
-author: ""
+title: "Pricing the Market: Predicting E-Commerce Sales Volume Using Product Ratings and Price Points"
+subtitle: "Isolating the impact of customer ratings and review volume from price and category helps online sellers decide whether to invest in generating reviews or improving product quality."
+author: "Natalie Ang and Caleb Miramontes"
 date: last-modified
 description: "Replace with a brief description for link previews."
 ---
