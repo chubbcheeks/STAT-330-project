@@ -3,7 +3,7 @@ title: "Pricing the Market: Predicting E-Commerce Sales Volume Using Product Rat
 subtitle: "Isolating the impact of customer ratings and review volume from price and category helps online sellers decide whether to invest in generating reviews or improving product quality."
 author: "Natalie Ang and Caleb Miramontes"
 date: last-modified
-description: "Replace with a brief description for link previews."
+description: "Using regression modeling on online marketplace data, this project isolates the effects of customer ratings and review volume on total sales across price points and categories."
 ---
 
 **Narrative word count:** Replace with a number from 750 to 1,000.
