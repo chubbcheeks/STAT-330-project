@@ -21,32 +21,245 @@ We found our data at kaggle with our observational unit being dollars. Our respo
 
 **Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.**
 
+To define a baseline, we fit a simple linear regression predicting total units sold (total_sales) from average product price (mean_price) across $n = 32,184$ products. The estimated slope for price is $-0.00145$ ($SE = 0.00024$, $p = 3.02 \times 10^{-9}$). Price was selected because it is a important factor being taught when purchasing. This model allows us to evaluate whether product ratings, review counts, and product categories improves our understanding of sales volume. The scatterplot shows extreme right-skewness in sales volume where the vast majority of products sell only a few units, clustering near the bottom axis, while a small number of viral items reach over 500 units sold. Although the negative price slope is statistically significant due to the large sample size, the model yields an $R^2$ of just $0.0011$ and a residual standard error of $10.67$ units. This tells that price alone cannot explain why certain things has a higher volume of sales.
+
+
 ```{r}
-# Load packages and data, document preparation, and fit the baseline.
+library(tidyverse)
+
+products <- read_csv("portfolio-final/data/olist_products_dataset.csv")
+orders <- read_csv("portfolio-final/data/olist_orders_dataset.csv")
+reviews <- read_csv("portfolio-final/data/review_scores.csv")
+order_items <- read_csv("portfolio-final/data/olist_order_items_dataset.csv")
+
+product_sales <- order_items %>%
+  group_by(product_id) %>%
+  summarize(
+    total_sales = n(),
+    mean_price = mean(price, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+product_reviews <- order_items %>%
+  distinct(product_id, order_id) %>%
+  left_join(reviews, by = "order_id") %>%
+  group_by(product_id) %>%
+  summarize(
+    avg_rating = mean(review_score, na.rm = TRUE),
+    review_count = n_distinct(review_id, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+  analysis_data <- product_sales %>%
+  left_join(product_reviews, by = "product_id") %>%
+  left_join(products, by = "product_id") %>%
+  select(product_id, total_sales, mean_price,
+         avg_rating, review_count, product_category_name) %>%
+  drop_na() %>%
+  filter(total_sales > 0, mean_price > 0) %>%
+  mutate(
+    category = fct_lump_n(
+      factor(product_category_name), n = 10
+    )
+  )
+
+  model1 <- lm(total_sales ~ mean_price,
+             data = analysis_data)
+
+summary(model1)
+
+
 ```
 
 ```{r}
-# Show a primary figure or table only if it helps answer the question.
+ggplot(analysis_data,
+       aes(x = mean_price, y = total_sales)) +
+  geom_point(alpha = 0.2, color = "steelblue") +
+  geom_smooth(method = "lm", color = "red") +
+  labs(
+    title = "Relationship Between Product Price and Sales",
+    x = "Average Product Price (BRL)",
+    y = "Total Units Sold"
+  ) +
+  theme_minimal()
 ```
 
 ## Going beyond the baseline
 
 **Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
 
-### Replace with a question or finding
+Although the baseline model allows us to see the relationship between price and sales, it does not account for other product characteristics that may influence purchasing decisions. thus we decided to compare 5 regression models using the five-fold cross-validation.
 
-**Present one method and its most useful evidence.**
+Model selectiion using cross vallidation. The five candidate models were evaluated using five-fold cross-validation, with RMSE calculated on the original sales scale to ensure a fair comparison. Model 2 (linear scale with avg_rating, review_count, mean_price, and category) achieved the lowest cross-validated RMSE of $1.59$, compared with the baseline RMSE of $10.67$ (Model 1). In the bar chart, adding review_count on the original scale caused the adjusted $R^2$ to increase to $0.9782$. In contrast, the log-transformed models (Models 3 and 4) performed worse when back-transformed to the original scale ($\text{RMSE} = 14.6$ units, a $37.1\%$), having an extreme high-volume outliers. Holding review count and price constant, avg_rating has a slight negative association with sales ($-0.043$ units per star, $p = 5.11 \times 10^{-9}$), likely because products with very low sales often have a single 5-star review, whereas high-volume items naturally accumulate more mixed ratings over time.
 
 ```{r}
-# Analysis code for this part.
+model2 <- lm(
+  total_sales ~ avg_rating +
+    review_count + mean_price + category,
+  data = analysis_data
+)
+
+model3 <- lm(
+  log(total_sales) ~ avg_rating +
+    log1p(review_count) +
+    log(mean_price) + category,
+  data = analysis_data
+)
+
+model4 <- lm(
+  log(total_sales) ~
+    avg_rating * log(mean_price) +
+    log1p(review_count) + category,
+  data = analysis_data
+)
+
+model5 <- lm(
+  log(total_sales) ~ avg_rating +
+    log(mean_price) + category,
+  data = analysis_data
+)
+
+set.seed(123)
+
+folds <- sample(
+  rep(1:5, length.out = nrow(analysis_data))
+)
+
+formulas <- list(
+  Model1 = formula(model1),
+  Model2 = formula(model2),
+  Model3 = formula(model3),
+  Model4 = formula(model4),
+  Model5 = formula(model5)
+)
+
+cv_rmse <- function(formula, log_model = FALSE) {
+
+  squared_errors <- c()
+
+  for (k in 1:5) {
+
+    train <- analysis_data[folds != k, ]
+    test <- analysis_data[folds == k, ]
+
+    fit <- lm(formula, data = train)
+
+    pred <- predict(fit, newdata = test)
+
+    if (log_model) {
+      correction <- mean(exp(residuals(fit)))
+      pred <- exp(pred) * correction
+    }
+
+    squared_errors <- c(
+      squared_errors,
+      (test$total_sales - pred)^2
+    )
+  }
+
+  sqrt(mean(squared_errors))
+}
+
+results <- tibble(
+  Model = names(formulas),
+
+  RMSE = c(
+    cv_rmse(formulas$Model1),
+    cv_rmse(formulas$Model2),
+    cv_rmse(formulas$Model3, TRUE),
+    cv_rmse(formulas$Model4, TRUE),
+    cv_rmse(formulas$Model5, TRUE)
+  )
+)
+
+results %>%
+  arrange(RMSE)
+
+ggplot(results,
+       aes(x = reorder(Model, RMSE),
+           y = RMSE)) +
+  geom_col(fill = "steelblue") +
+  geom_text(
+    aes(label = round(RMSE, 2)),
+    hjust = -0.1
+  ) +
+  coord_flip() +
+  scale_y_continuous(
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  labs(
+    title = "Predictive Performance of Candidate Models",
+    subtitle = "Five-fold cross-validation",
+    x = "Regression Model",
+    y = "Cross-Validated RMSE (Units Sold)"
+  ) +
+  theme_minimal()
+
+baseline_rmse <- results$RMSE[
+  results$Model == "Model1"
+]
+
+results <- results %>%
+  mutate(
+    improvement = 100 *
+      (baseline_rmse - RMSE) / baseline_rmse
+  )
+
+results %>%
+  arrange(RMSE)
+
+models <- list(
+  Model1 = model1,
+  Model2 = model2,
+  Model3 = model3,
+  Model4 = model4,
+  Model5 = model5
+)
+
+best_model_name <- results$Model[
+  which.min(results$RMSE)
+]
+
+best_model <- models[[best_model_name]]
+
+best_model_name
+summary(best_model)
 ```
 
-### Replace with another question or finding
+Does log transformation improve the relationship between product chacteristic and sales?
 
-**Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
-
+Although Model 2 have a better predictive accuracy on the raw scale, there are a few violations of linear regression assumptions. In the Residuals vs. Fitted plot for Model 2, residuals fan out as fitted sales increase, and the Q-Q plot shows big difference from the diagonal line in both tails. The Breusch-Pagan test strongly rejects constant variance ($BP = 6312.8$, $df = 13$, $p < 2.2 \times 10^{-16}$), and the Shapiro-Wilk test rejects normality ($W = 0.3633$, $p < 2.2 \times 10^{-16}$). Applying log transformations in Model 3 compresses the residual spread (reducing the residual standard error to $0.2465$ on the log scale) and visibly reduced the funneling pattern in the Residuals vs. Fitted plot. Both test statistics improved the Breusch-Pagan by nearly an order of magnitude ($BP = 791.78$, $p < 2.2 \times 10^{-16}$) and the Shapiro-Wilk statistic doubled ($W = 0.7201$, $p < 2.2 \times 10^{-16}$). Overall, the log transformation substantially improved residual behavior for inference, allowing coefficients like log(mean_price) to be interpreted as elasticities.
 ```{r}
-# Analysis code for this part.
+model2 <- lm(total_sales ~ avg_rating + review_count +
+             mean_price + category, data = analysis_data)
+
+model3 <- lm(log(total_sales) ~ avg_rating +
+             log1p(review_count) + log(mean_price) +
+             category, data = analysis_data)
+
+summary(model2)
+summary(model3)
+
+par(mfrow = c(2, 2))
+
+plot(model2, which = 1:2)
+plot(model3, which = 1:2)
+
+par(mfrow = c(1, 1))
+
+library(lmtest)
+
+bptest(model2)
+bptest(model3)
+
+set.seed(123)
+
+shapiro.test(sample(residuals(model2), 
+                    min(5000, nobs(model2))))
+
+shapiro.test(sample(residuals(model3), 
+                    min(5000, nobs(model3))))
+
 ```
 
 ## A new direction with AI
