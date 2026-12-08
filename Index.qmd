@@ -276,6 +276,17 @@ Details are in the [AI-use record](ai-use.qmd).
 
 **Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.**
 
+Our analysis suggests that customer review count is a useful predictor of observed e-commerce sales volume, while average product rating has a comparatively small practical association with sales after controlling for review count, price, and category.
+
+The multiple regression model substantially outperformed the price-only baseline, reducing cross-validated RMSE by approximately 85.1%. Although average rating was statistically significant under conventional regression inference, its estimated effect was small, demonstrating that statistical significance does not necessarily imply practical importance.
+
+For e-commerce businesses, review activity may provide useful information about existing product popularity. However, our findings do not establish that generating additional reviews or increasing product ratings will directly increase sales.
+
+The most important limitation is that sales and reviews were measured over the same observation period. Higher sales may generate more reviews, making review count less reliable as an independent predictor of future sales. Additionally, the observational nature of the dataset prevents causal conclusions.
+
+A valuable next step would be to use historical ratings and review counts to predict sales in a subsequent time period. This would provide a more realistic evaluation of the model's usefulness for inventory planning, product selection, and business decision-making.
+
+
 ## Data and code
 
 - **Data:** Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.
