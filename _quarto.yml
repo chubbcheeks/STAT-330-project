@@ -1,16 +1,16 @@
 project:
   type: website
-  output-dir: docs
+
 
 website:
   title: "Predicting E-commerce Sales Volume"
   navbar:
     left:
-      - href: index.qmd
+      - href: Index.qmd
         text: Home
       - href: proposal_template.qmd
         text: Case Study
-      - href: ai-use.qmd
+      - href: AI-use.qmd
         text: AI Use
 
 format:
