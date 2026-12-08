@@ -46,4 +46,4 @@ Link or cite verification sources where appropriate. A second AI response does n
 
 ## Other AI use, if any
 
-**Briefly disclose earlier debugging, proofreading, or other AI assistance. Write “None” if there was no other use.**
+**Briefly disclose earlier debugging, proofreading, or other AI assistance. Write “None” if there was no other use.** We used AI to help write code when our code was working and to help us find a dataset that we could use for our project. We also used AI when we couldn't figure out how to use Github and it helped us get our website working correctly.
