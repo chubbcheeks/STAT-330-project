@@ -261,7 +261,7 @@ Although Model 2 have a better predictive accuracy on the raw scale, there are a
 # Implement the verified extension or show its most useful result.
 ```
 
-Details are in the [AI-use record](ai-use.qmd).
+Details are in the [AI-use record](AI-Use.qmd).
 
 ## What this means
 
@@ -281,5 +281,5 @@ A valuable next step would be to use historical ratings and review counts to pre
 
 - **Data:** Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.
 - **Repository:** Replace with your repository URL.
-- [AI-use record](ai-use.qmd)
+- [AI-use record](AI-Use.qmd)
 - **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
