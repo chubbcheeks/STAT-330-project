@@ -7,7 +7,7 @@ website:
     left:
       - href: index.html
         text: Case Study
-      - href: ai-use.qmd
+      - href: AI-Use.qmd
         text: AI Use
         
 format:
