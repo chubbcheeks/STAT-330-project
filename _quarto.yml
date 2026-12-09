@@ -5,7 +5,7 @@ website:
   title: Olist Sales Case Study
   navbar:
     left:
-      - href: index.html
+      - href: index.qmd
         text: Case Study
       - href: AI-Use.qmd
         text: AI Use
