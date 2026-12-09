@@ -1,19 +1,18 @@
 project:
   type: website
-
-
+  output-dir: docs
 website:
-  title: "Predicting E-commerce Sales Volume"
+  title: Olist Sales Case Study
   navbar:
     left:
-      - href: Index.qmd
-        text: Home
-      - href: proposal_template.qmd
+      - href: index.qmd
         text: Case Study
-      - href: AI-use.qmd
+      - href: ai-use.qmd
         text: AI Use
-
 format:
   html:
-    theme: cosmo
+    theme: [cosmo, theme.scss]
+    highlight-style: none
+    css: styles.css
     toc: true
+    code-fold: true
