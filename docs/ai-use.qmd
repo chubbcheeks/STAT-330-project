@@ -1,0 +1,48 @@
+---
+title: "AI Use and Verification"
+description: "A concise record of AI-supported work on this project."
+author: "Replace with all group members' names"
+---
+
+This page is a work log, not a second report. Short bullets are welcome. It is separate from the final case study and does not count toward the 750 to 1,000 word range.
+
+## Starting point
+
+**AI system and date:** Gemini, December 8, 2026
+
+**Before using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.**
+
+Our question is: how do product rating averages and review counts predict the total sales volume of e-commerce listings, holding product price and category constant. The model we used was a multiple regression model, but then changed it to a log transformed model due to the non-normality aspect of the multiple linear regression model. The result that we recieved was that review counts is the more dominant driver of raw sales volume. A limitation that we saw was that there was big heteroscedasticity in our model that needs to be fixed.
+
+## Substantive prompts
+
+Paste the exact prompts that shaped the extension. Include the customized extension-selection prompt from the checkpoint and any important implementation follow-ups. Delete unused prompt blocks.
+
+> I am creating a regression case study in R and Quarto. My question is How do product rating averages and review counts predict the total sales volume of e-commerce listings, holding product price and category constant?. The response is total sales of e-commerce listings, the main predictors are product ratings and review counts, and my course-based core model is log transformed. My main result so far is Review count is the dominant driver of raw sales volume. I found this limitation or opportunity: Heteroscedasticity-Consistent Inference + Quantile Regression (Best Fit for Your Residual Diagnostics). Suggest three feasible extensions that keep the core analysis connected to regression methods taught in my class. One option may be a model not taught in class used as a comparator. For each, explain how it strengthens the same research question, how its result would enter the final case study, the implementation steps, and two ways I could verify it. Do not choose for me.
+
+> Replace with another exact prompt, if needed.
+
+## My decisions
+
+- **Accepted:** One of the options AI gave us was a generalized additive model comparator on the natural splines scale. We chose to use this because it fixes the back-transformation problem of heteroscedasticity.
+- **Changed:** What did you adapt to fit your data or goals? We added the GAM (Generalized Additive Model) to our 5 fold cross-validation which ended up fixing the limitation that we saw in our model.
+- **Rejected or corrected:** What advice was unsuitable, unnecessary, or wrong? One of the options that they gave us was to relax the OLS assumptions for constant error variance which is not something that we wanted to add to our model because it would assume that our variances aren't equal when we want to fulfill the assumption of homoscedasticity.
+
+**Connection to the final case study:** Identify where the extension's method and result appear on the final page and how they strengthen the course-based analysis.
+
+We will add this section to our 5 fold cross-validation section of our model.
+
+## Independent verification
+
+1.  **Check and result:** Replace with an official source, diagnostic, simulation, manual calculation, comparison with a known method, or another suitable check.
+2.  **Check and result:** Replace with a different check and what you learned.
+
+Link or cite verification sources where appropriate. A second AI response does not count as independent verification.
+
+## Remaining limitation
+
+**State one important uncertainty, failure mode, or limitation that remains.**
+
+## Other AI use, if any
+
+We used AI to help write code when our code was working and to help us find a dataset that we could use for our project. We also used AI when we couldn't figure out how to use Github and it helped us get our website working correctly.
