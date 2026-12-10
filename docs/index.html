@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-12-10">
 <meta name="description" content="Using regression modeling on online marketplace data, this project isolates the effects of customer ratings and review volume on total sales across price points and categories.">
 
-<title>Pricing the Market: Predicting E-Commerce Sales Volume Using Product Ratings and Price Points</title>
+<title>Pricing the Market: Predicting E-Commerce Sales Volume Using Product Ratings and Price Points – Olist Sales Case Study</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -33,6 +33,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -49,11 +50,11 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-4522890dccd24f86e97f10ce15c51ff6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -109,11 +110,40 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Olist Sales Case Study</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Case Study</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./AI-Use.html"> 
+<span class="menu-text">AI Use</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
@@ -172,10 +202,6 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="the-question">The question</h2>
 <p>Our research question is: How do product rating averages and review counts predict the total sales volume of e-commerce listings, holding product price and category constant? The main audience we would bring in for this particular research question would be the big e-commerce companies that want to know if product ratings and review counts actually help predict the total amount of sales they could have. This can help them decide whether or not to keep producing the higher rated listings rather than just looking at the dollar amount that each product is. We found our data at kaggle with our observational unit being dollars. Our response is total sales of e-commerce listings with the most important predictors being product ratings and review counts. One limitation that we see in our data is that some higher sales volume usually produces more reviews, meaning that some past products that were popular may drive the data rather than purely driving future sales.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>library(tidyverse)</code></pre>
-</details>
 <div class="cell-output cell-output-stderr">
 <pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
 ✔ dplyr     1.2.1     ✔ readr     2.2.0
@@ -186,42 +212,24 @@ window.Quarto = {
 ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
 ✖ dplyr::filter() masks stats::filter()
 ✖ dplyr::lag()    masks stats::lag()
-ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
-</div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>products &lt;- read_csv("data/olist_products_dataset.csv")</code></pre>
-</details>
-<div class="cell-output cell-output-stderr">
-<pre><code>Rows: 32951 Columns: 9
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors
+Rows: 32951 Columns: 9
 ── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (2): product_id, product_category_name
 dbl (7): product_name_lenght, product_description_lenght, product_photos_qty...
 
 ℹ Use `spec()` to retrieve the full column specification for this data.
-ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
-</div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>orders &lt;- read_csv("data/olist_orders_dataset.csv")</code></pre>
-</details>
-<div class="cell-output cell-output-stderr">
-<pre><code>Rows: 99441 Columns: 8
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+Rows: 99441 Columns: 8
 ── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr  (3): order_id, customer_id, order_status
 dttm (5): order_purchase_timestamp, order_approved_at, order_delivered_carri...
 
 ℹ Use `spec()` to retrieve the full column specification for this data.
-ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
-</div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>reviews &lt;- read_csv("data/review_scores.csv")</code></pre>
-</details>
-<div class="cell-output cell-output-stderr">
-<pre><code>Rows: 99224 Columns: 4
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+Rows: 99224 Columns: 4
 ── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr  (2): review_id, order_id
@@ -229,14 +237,8 @@ dbl  (1): review_score
 dttm (1): review_answer_timestamp
 
 ℹ Use `spec()` to retrieve the full column specification for this data.
-ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
-</div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>order_items &lt;- read_csv("data/olist_order_items_dataset.csv")</code></pre>
-</details>
-<div class="cell-output cell-output-stderr">
-<pre><code>Rows: 112650 Columns: 7
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+Rows: 112650 Columns: 7
 ── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr  (3): order_id, product_id, seller_id
@@ -246,26 +248,6 @@ dttm (1): shipping_limit_date
 ℹ Use `spec()` to retrieve the full column specification for this data.
 ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>product_sales &lt;- order_items %&gt;%
-  group_by(product_id) %&gt;%
-  summarize(
-    total_sales = n(),
-    mean_price = mean(price, na.rm = TRUE),
-    .groups = "drop"
-  )
-
-product_reviews &lt;- order_items %&gt;%
-  distinct(product_id, order_id) %&gt;%
-  left_join(reviews, by = "order_id") %&gt;%
-  group_by(product_id) %&gt;%
-  summarize(
-    avg_rating = mean(review_score, na.rm = TRUE),
-    review_count = n_distinct(review_id, na.rm = TRUE),
-    .groups = "drop"
-  )</code></pre>
-</details>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning in left_join(., reviews, by = "order_id"): Detected an unexpected many-to-many relationship between `x` and `y`.
 ℹ Row 88 of `x` matches multiple rows in `y`.
@@ -273,26 +255,6 @@ product_reviews &lt;- order_items %&gt;%
 ℹ If a many-to-many relationship is expected, set `relationship =
   "many-to-many"` to silence this warning.</code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>analysis_data &lt;- product_sales %&gt;%
-  left_join(product_reviews, by = "product_id") %&gt;%
-  left_join(products, by = "product_id") %&gt;%
-  select(product_id, total_sales, mean_price,
-         avg_rating, review_count, product_category_name) %&gt;%
-  drop_na() %&gt;%
-  filter(total_sales &gt; 0, mean_price &gt; 0) %&gt;%
-  mutate(
-    category = fct_lump_n(
-      factor(product_category_name), n = 10
-    )
-  )
-
-model1 &lt;- lm(total_sales ~ mean_price,
-             data = analysis_data)
-
-summary(model1)</code></pre>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -313,19 +275,6 @@ Residual standard error: 10.67 on 32182 degrees of freedom
 Multiple R-squared:  0.001092,  Adjusted R-squared:  0.001061 
 F-statistic: 35.19 on 1 and 32182 DF,  p-value: 3.021e-09</code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>ggplot(analysis_data,
-       aes(x = mean_price, y = total_sales)) +
-  geom_point(alpha = 0.2, color = "steelblue") +
-  geom_smooth(method = "lm", color = "red") +
-  labs(
-    title = "Relationship Between Product Price and Sales",
-    x = "Average Product Price (BRL)",
-    y = "Total Units Sold"
-  ) +
-  theme_minimal()</code></pre>
-</details>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
@@ -342,90 +291,6 @@ F-statistic: 35.19 on 1 and 32182 DF,  p-value: 3.021e-09</code></pre>
 <p>Although the baseline model allows us to see the relationship between price and sales, it does not account for other product characteristics that may influence purchasing decisions. thus we decided to compare 5 regression models using the five-fold cross-validation.</p>
 <p><strong>Model selection using cross validation</strong></p>
 <div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>model2 &lt;- lm(
-  total_sales ~ avg_rating +
-    review_count + mean_price + category,
-  data = analysis_data
-)
-
-model3 &lt;- lm(
-  log(total_sales) ~ avg_rating +
-    log1p(review_count) +
-    log(mean_price) + category,
-  data = analysis_data
-)
-
-model4 &lt;- lm(
-  log(total_sales) ~
-    avg_rating * log(mean_price) +
-    log1p(review_count) + category,
-  data = analysis_data
-)
-
-model5 &lt;- lm(
-  log(total_sales) ~ avg_rating +
-    log(mean_price) + category,
-  data = analysis_data
-)
-
-set.seed(123)
-
-folds &lt;- sample(
-  rep(1:5, length.out = nrow(analysis_data))
-)
-
-formulas &lt;- list(
-  Model1 = formula(model1),
-  Model2 = formula(model2),
-  Model3 = formula(model3),
-  Model4 = formula(model4),
-  Model5 = formula(model5)
-)
-
-cv_rmse &lt;- function(formula, log_model = FALSE) {
-  
-  squared_errors &lt;- c()
-  
-  for (k in 1:5) {
-    
-    train &lt;- analysis_data[folds != k, ]
-    test &lt;- analysis_data[folds == k, ]
-    
-    fit &lt;- lm(formula, data = train)
-    
-    pred &lt;- predict(fit, newdata = test)
-    
-    if (log_model) {
-      correction &lt;- mean(exp(residuals(fit)))
-      pred &lt;- exp(pred) * correction
-    }
-    
-    squared_errors &lt;- c(
-      squared_errors,
-      (test$total_sales - pred)^2
-    )
-  }
-  
-  sqrt(mean(squared_errors))
-}
-
-results &lt;- tibble(
-  Model = names(formulas),
-  
-  RMSE = c(
-    cv_rmse(formulas$Model1),
-    cv_rmse(formulas$Model2),
-    cv_rmse(formulas$Model3, TRUE),
-    cv_rmse(formulas$Model4, TRUE),
-    cv_rmse(formulas$Model5, TRUE)
-  )
-)
-
-results %&gt;%
-  arrange(RMSE)</code></pre>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 2
   Model   RMSE
@@ -436,28 +301,6 @@ results %&gt;%
 4 Model4 14.6 
 5 Model3 14.6 </code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>ggplot(results,
-       aes(x = reorder(Model, RMSE),
-           y = RMSE)) +
-  geom_col(fill = "steelblue") +
-  geom_text(
-    aes(label = round(RMSE, 2)),
-    hjust = -0.1
-  ) +
-  coord_flip() +
-  scale_y_continuous(
-    expand = expansion(mult = c(0, 0.15))
-  ) +
-  labs(
-    title = "Predictive Performance of Candidate Models",
-    subtitle = "Five-fold cross-validation",
-    x = "Regression Model",
-    y = "Cross-Validated RMSE (Units Sold)"
-  ) +
-  theme_minimal()</code></pre>
-</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -465,21 +308,6 @@ results %&gt;%
 </figure>
 </div>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>baseline_rmse &lt;- results$RMSE[
-  results$Model == "Model1"
-]
-
-results &lt;- results %&gt;%
-  mutate(
-    improvement = 100 *
-      (baseline_rmse - RMSE) / baseline_rmse
-  )
-
-results %&gt;%
-  arrange(RMSE)</code></pre>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 3
   Model   RMSE improvement
@@ -490,31 +318,9 @@ results %&gt;%
 4 Model4 14.6     -37.1   
 5 Model3 14.6     -37.1   </code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>models &lt;- list(
-  Model1 = model1,
-  Model2 = model2,
-  Model3 = model3,
-  Model4 = model4,
-  Model5 = model5
-)
-
-best_model_name &lt;- results$Model[
-  which.min(results$RMSE)
-]
-
-best_model &lt;- models[[best_model_name]]
-
-best_model_name</code></pre>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Model2"</code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>summary(best_model)</code></pre>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -552,17 +358,6 @@ F-statistic: 1.113e+05 on 13 and 32170 DF,  p-value: &lt; 2.2e-16</code></pre>
 <p>Although Model 2 have a better predictive accuracy on the raw scale, there are a few violations of linear regression assumptions. In the Residuals vs.&nbsp;Fitted plot for Model 2, residuals fan out as fitted sales increase, and the Q-Q plot shows big difference from the diagonal line in both tails. The Breusch-Pagan test strongly rejects constant variance ($BP = 6312.8$, $df = 13$, $p &lt; 2.2 \times 10^{-16}$), and the Shapiro-Wilk test rejects normality ($W = 0.3633$, $p &lt; 2.2 \times 10^{-16}$). Applying log transformations in Model 3 compresses the residual spread (reducing the residual standard error to $0.2465$ on the log scale) and visibly reduced the funneling pattern in the Residuals vs.&nbsp;Fitted plot. Both test statistics improved the Breusch-Pagan by nearly an order of magnitude ($BP = 791.78$, $p &lt; 2.2 \times 10^{-16}$) and the Shapiro-Wilk statistic doubled ($W = 0.7201$, $p &lt; 2.2 \times 10^{-16}$). Overall, the log transformation substantially improved residual behavior for inference, allowing coefficients like log(mean_price) to be interpreted as elasticities.</p>
 <p><strong>Does log transformation improve the relationship between product chacteristic and sales?</strong></p>
 <div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>model2 &lt;- lm(total_sales ~ avg_rating + review_count +
-               mean_price + category, data = analysis_data)
-
-model3 &lt;- lm(log(total_sales) ~ avg_rating +
-               log1p(review_count) + log(mean_price) +
-               category, data = analysis_data)
-
-summary(model2)</code></pre>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -596,10 +391,6 @@ Residual standard error: 1.575 on 32170 degrees of freedom
 Multiple R-squared:  0.9783,    Adjusted R-squared:  0.9782 
 F-statistic: 1.113e+05 on 13 and 32170 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>summary(model3)</code></pre>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -633,13 +424,6 @@ Residual standard error: 0.2465 on 32170 degrees of freedom
 Multiple R-squared:  0.9178,    Adjusted R-squared:  0.9177 
 F-statistic: 2.762e+04 on 13 and 32170 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>par(mfrow = c(2, 2))
-
-plot(model2, which = 1:2)
-plot(model3, which = 1:2)</code></pre>
-</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -647,12 +431,6 @@ plot(model3, which = 1:2)</code></pre>
 </figure>
 </div>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>par(mfrow = c(1, 1))
-
-library(lmtest)</code></pre>
-</details>
 <div class="cell-output cell-output-stderr">
 <pre><code>Loading required package: zoo</code></pre>
 </div>
@@ -665,10 +443,6 @@ Attaching package: 'zoo'</code></pre>
 
     as.Date, as.Date.numeric</code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>bptest(model2)</code></pre>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     studentized Breusch-Pagan test
@@ -676,10 +450,6 @@ Attaching package: 'zoo'</code></pre>
 data:  model2
 BP = 6312.8, df = 13, p-value &lt; 2.2e-16</code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>bptest(model3)</code></pre>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     studentized Breusch-Pagan test
@@ -687,13 +457,6 @@ BP = 6312.8, df = 13, p-value &lt; 2.2e-16</code></pre>
 data:  model3
 BP = 791.78, df = 13, p-value &lt; 2.2e-16</code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>set.seed(123)
-
-shapiro.test(sample(residuals(model2), 
-                    min(5000, nobs(model2))))</code></pre>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Shapiro-Wilk normality test
@@ -701,11 +464,6 @@ shapiro.test(sample(residuals(model2),
 data:  sample(residuals(model2), min(5000, nobs(model2)))
 W = 0.3633, p-value &lt; 2.2e-16</code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>shapiro.test(sample(residuals(model3), 
-                    min(5000, nobs(model3))))</code></pre>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Shapiro-Wilk normality test
@@ -721,10 +479,6 @@ W = 0.7201, p-value &lt; 2.2e-16</code></pre>
 <p>Our preliminary models revealed a trade-off between predictive accuracy and valid inference: <code>Model 2</code> achieved strong accuracy on the raw sales scale (<span class="math inline">\(\text{RMSE} = 1.59\)</span>) but violated constant variance (<span class="math inline">\(BP = 6312.8\)</span>) and normality (<span class="math inline">\(W = 0.3633\)</span>), whereas <code>Model 3</code> improved residual behavior on the log scale but suffered severe back-transformation error (<span class="math inline">\(\text{RMSE} = 14.6\)</span>) due to high-volume outliers. With AI assistance, we extended our analysis by fitting a <strong>Generalized Additive Model (GAM)</strong> (<code>mgcv</code>) with a Negative Binomial family (<code>family = nb()</code>) and smooth spline terms for <code>review_count</code>, <code>avg_rating</code>, and <code>mean_price</code>. This allowed us to model non-linear relationships directly on the natural unit-sales scale without manual log back-transformation.</p>
 <p>Evaluated on the exact same five-fold cross-validation split (set.seed(123)), the GAM achieved an out-of-sample RMSE of 115,464 units, largely underperforming our linear models. To independently verify the AI-suggested workflow, we confirmed that the GAM used identical training and test folds and inspected the effective degrees of freedom (edf = 6.993 for review_count, 3.984 for avg_rating), which indicated that the fitted smooths were nonlinear. Details are documented in the <a href="./AI-Use.html">AI-use record</a>.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>library(mgcv)</code></pre>
-</details>
 <div class="cell-output cell-output-stderr">
 <pre><code>Loading required package: nlme</code></pre>
 </div>
@@ -740,17 +494,6 @@ Attaching package: 'nlme'</code></pre>
 <div class="cell-output cell-output-stderr">
 <pre><code>This is mgcv 1.9-4. For overview type '?mgcv'.</code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>gam_model &lt;- gam(
-  total_sales ~ s(avg_rating, k = 5) + s(review_count, k = 8) + s(mean_price, k = 8) + category,
-  family = nb(),
-  data = analysis_data,
-  method = "REML"
-)
-
-summary(gam_model)</code></pre>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Family: Negative Binomial(16.614) 
@@ -787,33 +530,6 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 R-sq.(adj) =  -0.562   Deviance explained = 88.3%
 -REML =  51824  Scale est. = 1         n = 32184</code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>gam_sq_errors &lt;- c()
-for (k in 1:5) {
-  train &lt;- analysis_data[folds != k, ]
-  test  &lt;- analysis_data[folds == k, ]
-  
-  gam_fit &lt;- gam(
-    total_sales ~ s(avg_rating, k = 5) + s(review_count, k = 8) + s(mean_price, k = 8) + category,
-    family = nb(),
-    data = train,
-    method = "REML"
-  )
-  
-  gam_pred &lt;- predict(gam_fit, newdata = test, type = "response")
-  gam_sq_errors &lt;- c(gam_sq_errors, (test$total_sales - gam_pred)^2)
-}
-
-gam_cv_rmse &lt;- sqrt(mean(gam_sq_errors))
-
-results_with_gam &lt;- results %&gt;%
-  select(Model, RMSE) %&gt;%
-  bind_rows(tibble(Model = "GAM (NegBin)", RMSE = gam_cv_rmse)) %&gt;%
-  arrange(RMSE)
-
-results_with_gam</code></pre>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 2
   Model             RMSE
@@ -825,13 +541,6 @@ results_with_gam</code></pre>
 5 Model3           14.6 
 6 GAM (NegBin) 115464.  </code></pre>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>par(mfrow = c(1, 3))
-plot(gam_model, select = 1, shade = TRUE, main = "Effect of Avg Rating", xlab = "Average Rating")
-plot(gam_model, select = 2, shade = TRUE, main = "Effect of Review Count", xlab = "Review Count")
-plot(gam_model, select = 3, shade = TRUE, main = "Effect of Mean Price", xlab = "Mean Price (BRL)")</code></pre>
-</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -839,10 +548,6 @@ plot(gam_model, select = 3, shade = TRUE, main = "Effect of Mean Price", xlab = 
 </figure>
 </div>
 </div>
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code>par(mfrow = c(1, 1))</code></pre>
-</details>
 </div>
 <p>Details are in the <a href="./AI-Use.html">AI-use record</a>.</p>
 </section>

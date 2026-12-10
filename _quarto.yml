@@ -4,6 +4,16 @@ project:
   render:
     - index.qmd
     - AI-Use.qmd
+
+website:
+  title: Olist Sales Case Study
+  navbar:
+    left:
+      - href: index.qmd
+        text: Case Study
+      - href: AI-Use.qmd
+        text: AI Use
+
 format:
   html:
     theme: [cosmo, theme.scss]
@@ -11,3 +21,7 @@ format:
     css: styles.css
     toc: true
     code-fold: true
+    
+execute:
+  echo: false
+  message: false
