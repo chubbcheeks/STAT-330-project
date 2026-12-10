@@ -44,4 +44,4 @@ While our Negative Binomial GAM fixed the non-linearity and back-transformation 
 
 ## Other AI use, if any
 
-We used AI to help write code when our code was working and to help us find a dataset that we could use for our project. We also used AI when we couldn't figure out how to use Github and it helped us get our website working correctly.
+We used AI to help write code when our code was not working and to help us find a dataset that we could use for our project. We also used AI when we couldn't figure out how to use Github and it helped us get our website working correctly.
