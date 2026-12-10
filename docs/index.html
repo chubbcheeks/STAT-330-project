@@ -375,18 +375,6 @@ F-statistic: 2.762e+04 on 13 and 32170 DF,  p-value: &lt; 2.2e-16</code></pre>
 </figure>
 </div>
 </div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Loading required package: zoo</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>
-Attaching package: 'zoo'</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>The following objects are masked from 'package:base':
-
-    as.Date, as.Date.numeric</code></pre>
-</div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     studentized Breusch-Pagan test
@@ -423,21 +411,6 @@ W = 0.7201, p-value &lt; 2.2e-16</code></pre>
 <p>Our preliminary models revealed a trade-off between predictive accuracy and valid inference: <code>Model 2</code> achieved strong accuracy on the raw sales scale (<span class="math inline">\(\text{RMSE} = 1.59\)</span>) but violated constant variance (<span class="math inline">\(BP = 6312.8\)</span>) and normality (<span class="math inline">\(W = 0.3633\)</span>), whereas <code>Model 3</code> improved residual behavior on the log scale but suffered severe back-transformation error (<span class="math inline">\(\text{RMSE} = 14.6\)</span>) due to high-volume outliers. With AI assistance, we extended our analysis by fitting a <strong>Generalized Additive Model (GAM)</strong> (<code>mgcv</code>) with a Negative Binomial family (<code>family = nb()</code>) and smooth spline terms for <code>review_count</code>, <code>avg_rating</code>, and <code>mean_price</code>. This allowed us to model non-linear relationships directly on the natural unit-sales scale without manual log back-transformation.</p>
 <p>Evaluated on the exact same five-fold cross-validation split (set.seed(123)), the GAM achieved an out-of-sample RMSE of 115,464 units, largely underperforming our linear models. To independently verify the AI-suggested workflow, we confirmed that the GAM used identical training and test folds and inspected the effective degrees of freedom (edf = 6.993 for review_count, 3.984 for avg_rating), which indicated that the fitted smooths were nonlinear. Details are documented in the <a href="./AI-Use.html">AI-use record</a>.</p>
 <div class="cell">
-<div class="cell-output cell-output-stderr">
-<pre><code>Loading required package: nlme</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>
-Attaching package: 'nlme'</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>The following object is masked from 'package:dplyr':
-
-    collapse</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>This is mgcv 1.9-4. For overview type '?mgcv'.</code></pre>
-</div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Family: Negative Binomial(16.614) 

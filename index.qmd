@@ -232,7 +232,9 @@ plot(model3, which = 1:2)
 
 par(mfrow = c(1, 1))
 
-library(lmtest)
+
+suppressPackageStartupMessages(library(lmtest))
+options(readr.show_col_types = FALSE)
 
 bptest(model2)
 bptest(model3)
@@ -257,7 +259,10 @@ Evaluated on the exact same five-fold cross-validation split (set.seed(123)), th
 
 
 ```{r}
-library(mgcv)
+#| warning: false
+suppressPackageStartupMessages(library(mgcv))
+options(readr.show_col_types = FALSE)
+
 
 gam_model <- gam(
   total_sales ~ s(avg_rating, k = 5) + s(review_count, k = 8) + s(mean_price, k = 8) + category,
