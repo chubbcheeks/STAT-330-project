@@ -34,14 +34,14 @@ We will add this section to our 5 fold cross-validation section of our model.
 
 ## Independent verification
 
-1.  **Check and result:** Replace with an official source, diagnostic, simulation, manual calculation, comparison with a known method, or another suitable check.
-2.  **Check and result:** Replace with a different check and what you learned.
+1.  **Check and result:** We did an overfitting check. We compared the Generalized Additive Model's RMSE to the 5 fold cross-validation RMSE. This tested whether or not the GAM was actually learning patters in e-commerce or just following trends from outliers.
+2.  **Check and result:** Another check that we did was a basis dimension and residual diagnostic test. We learned that this type of check helps to check if our dimensions are large enough and also checking the effective degrees of freedom so we understand if the relationship is genuinely non-linear.
 
 Link or cite verification sources where appropriate. A second AI response does not count as independent verification.
 
 ## Remaining limitation
 
-**State one important uncertainty, failure mode, or limitation that remains.**
+While our Negative Binomial GAM fixed the non-linearity and back-transformation issues from our linear models, two key limitations remain. First, because this is observational data, we cannot prove causality—higher sales naturally lead to more reviews over time. Second, because extreme high-volume bestsellers are rare in the dataset, the model's predictions at very high review counts have wider uncertainty and remain sensitive to individual outliers.
 
 ## Other AI use, if any
 
