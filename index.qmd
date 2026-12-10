@@ -245,11 +245,6 @@ shapiro.test(sample(residuals(model3),
 
 Although Model 2 have a better predictive accuracy on the raw scale, there are a few violations of linear regression assumptions. In the Residuals vs. Fitted plot for Model 2, residuals fan out as fitted sales increase, and the Q-Q plot shows big difference from the diagonal line in both tails. The Breusch-Pagan test strongly rejects constant variance ($BP = 6312.8$, $df = 13$, $p < 2.2 \times 10^{-16}$), and the Shapiro-Wilk test rejects normality ($W = 0.3633$, $p < 2.2 \times 10^{-16}$). Applying log transformations in Model 3 compresses the residual spread (reducing the residual standard error to $0.2465$ on the log scale) and visibly reduced the funneling pattern in the Residuals vs. Fitted plot. Both test statistics improved the Breusch-Pagan by nearly an order of magnitude ($BP = 791.78$, $p < 2.2 \times 10^{-16}$) and the Shapiro-Wilk statistic doubled ($W = 0.7201$, $p < 2.2 \times 10^{-16}$). Overall, the log transformation substantially improved residual behavior for inference, allowing coefficients like log(mean_price) to be interpreted as elasticities.
 
-**Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
-
-```{r}
-# Analysis code for this part.
-```
 
 ## A new direction with AI
 
@@ -267,15 +262,15 @@ Details are in the [AI-use record](AI-Use.qmd).
 
 **Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.**
 
-Our analysis suggests that customer review count is a useful predictor of observed e-commerce sales volume, while average product rating has a comparatively small practical association with sales after controlling for review count, price, and category.
+Our analysis shows that customer review count is a useful predictor for the observed e-commerce sales volume, while average product rating has a small relationship with sales after controlling for review count, price, and category.
 
-The multiple regression model substantially outperformed the price-only baseline, reducing cross-validated RMSE by approximately 85.1%. Although average rating was statistically significant under conventional regression inference, its estimated effect was small, demonstrating that statistical significance does not necessarily imply practical importance.
+The multiple regression model outperformed the price-only baseline, reducing cross-validated RMSE by approximately 85.1%. Although average rating was under the regression inference, its estimated effect was small, showing that significance does not necessarily mean importance.
 
-For e-commerce businesses, review activity may provide useful information about existing product popularity. However, our findings do not establish that generating additional reviews or increasing product ratings will directly increase sales.
+For e-commerce businesses, review activity may be useful for product popularity. However, our findings do not show that having additional reviews or increasing product ratings will help with the increase of sales.
 
-The most important limitation is that sales and reviews were measured over the same observation period. Higher sales may generate more reviews, making review count less reliable as an independent predictor of future sales. Additionally, the observational nature of the dataset prevents causal conclusions.
+The most important limitation is that sales and reviews were measured over the same observation period. Higher sales may generate more reviews, making review count less reliable as an independent predictor. 
 
-A valuable next step would be to use historical ratings and review counts to predict sales in a subsequent time period. This would provide a more realistic evaluation of the model's usefulness for inventory planning, product selection, and business decision-making.
+The next step would be using past ratings and review counts to predict sales in a certain time period. This would provide a more realistic evaluation of the model's usefulness for inventory planning, product selection, and business decision-making.
 
 ## Data and code
 - **Data:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data). The analysis uses the orders, order items, products, and order reviews tables. To reproduce it, use the CSV files in the repository’s `data/` folder. If downloading fresh copies from Kaggle, follow the README instructions for creating `review_scores.csv`.
