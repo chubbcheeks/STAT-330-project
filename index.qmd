@@ -72,7 +72,7 @@ To define a baseline, we fit a simple linear regression predicting total units s
 
 **Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
 
-Although the baseline model allows us to see the relationship between price and sales, it does not account for other product characteristics that may influence purchasing decisions. thus we decided to compare 5 regression models using the five-fold cross-validation.
+Although the baseline model allows us to see the relationship between price and sales, it does not account for other product characteristics that may influence purchasing decisions. thus we decided to compare 5 regression models using the five-fold cross-validation and log transformation. 
 
 **Model selection using cross validation**
 
