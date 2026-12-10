@@ -152,13 +152,9 @@ window.Quarto = {
    
   <ul>
   <li><a href="#the-question" id="toc-the-question" class="nav-link active" data-scroll-target="#the-question">The question</a></li>
-  <li><a href="#head" id="toc-head" class="nav-link" data-scroll-target="#head">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</a>
-  <ul class="collapse">
   <li><a href="#a-new-direction-with-ai" id="toc-a-new-direction-with-ai" class="nav-link" data-scroll-target="#a-new-direction-with-ai">A new direction with AI</a></li>
   <li><a href="#what-this-means" id="toc-what-this-means" class="nav-link" data-scroll-target="#what-this-means">What this means</a></li>
   <li><a href="#data-and-code" id="toc-data-and-code" class="nav-link" data-scroll-target="#data-and-code">Data and code</a></li>
-  </ul></li>
-  <li><a href="#head-1" id="toc-head-1" class="nav-link" data-scroll-target="#head-1">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</a></li>
   </ul>
 </nav>
     </div>
@@ -677,23 +673,6 @@ W = 0.7201, p-value &lt; 2.2e-16</code></pre>
 </div>
 <p>Although Model 2 have a better predictive accuracy on the raw scale, there are a few violations of linear regression assumptions. In the Residuals vs.&nbsp;Fitted plot for Model 2, residuals fan out as fitted sales increase, and the Q-Q plot shows big difference from the diagonal line in both tails. The Breusch-Pagan test strongly rejects constant variance (<span class="math inline">\(BP = 6312.8\)</span>, <span class="math inline">\(df = 13\)</span>, <span class="math inline">\(p &lt; 2.2 \times 10^{-16}\)</span>), and the Shapiro-Wilk test rejects normality (<span class="math inline">\(W = 0.3633\)</span>, <span class="math inline">\(p &lt; 2.2 \times 10^{-16}\)</span>). Applying log transformations in Model 3 compresses the residual spread (reducing the residual standard error to <span class="math inline">\(0.2465\)</span> on the log scale) and visibly reduced the funneling pattern in the Residuals vs.&nbsp;Fitted plot. Both test statistics improved the Breusch-Pagan by nearly an order of magnitude (<span class="math inline">\(BP = 791.78\)</span>, <span class="math inline">\(p &lt; 2.2 \times 10^{-16}\)</span>) and the Shapiro-Wilk statistic doubled (<span class="math inline">\(W = 0.7201\)</span>, <span class="math inline">\(p &lt; 2.2 \times 10^{-16}\)</span>). Overall, the log transformation substantially improved residual behavior for inference, allowing coefficients like log(mean_price) to be interpreted as elasticities.</p>
 </section>
-<section id="head" class="level1">
-<h1>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</h1>
-<blockquote class="blockquote">
-<blockquote class="blockquote">
-<blockquote class="blockquote">
-<blockquote class="blockquote">
-<blockquote class="blockquote">
-<blockquote class="blockquote">
-<blockquote class="blockquote">
-<p>aa5fee1 (Publish updated data and code section)</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
 <section id="a-new-direction-with-ai" class="level2">
 <h2 class="anchored" data-anchor-id="a-new-direction-with-ai">A new direction with AI</h2>
 <p><strong>Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.</strong></p>
@@ -716,25 +695,12 @@ W = 0.7201, p-value &lt; 2.2e-16</code></pre>
 </section>
 <section id="data-and-code" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-code">Data and code</h2>
-</section>
-</section>
-<section id="head-1" class="level1">
-<h1>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</h1>
-<blockquote class="blockquote">
-<blockquote class="blockquote">
-<blockquote class="blockquote">
-<blockquote class="blockquote">
-<blockquote class="blockquote">
-<blockquote class="blockquote">
-<blockquote class="blockquote">
-<p>aa5fee1 (Publish updated data and code section) - <strong>Data:</strong> <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data">Brazilian E-Commerce Public Dataset by Olist</a>. The analysis uses the orders, order items, products, and order reviews tables. To reproduce it, use the CSV files in the repository’s <code>data/</code> folder. If downloading fresh copies from Kaggle, follow the README instructions for creating <code>review_scores.csv</code>. - <strong>Repository:</strong> <a href="https://github.com/chubbcheeks/STAT-330-project">STAT-330-project on GitHub</a>. The repository contains the Quarto source, data files, and instructions for rebuilding the site. - <a href="./AI-Use.html">AI-use record</a> - <strong>Other sources:</strong> <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html">R documentation for <code>lm()</code></a> for the regression models and <a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">dplyr documentation for joins</a> for combining the dataset tables.</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
+<ul>
+<li><strong>Data:</strong> <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data">Brazilian E-Commerce Public Dataset by Olist</a>. The analysis uses the orders, order items, products, and order reviews tables. To reproduce it, use the CSV files in the repository’s <code>data/</code> folder. If downloading fresh copies from Kaggle, follow the README instructions for creating <code>review_scores.csv</code>.</li>
+<li><strong>Repository:</strong> <a href="https://github.com/chubbcheeks/STAT-330-project">STAT-330-project on GitHub</a>. The repository contains the Quarto source, data files, and instructions for rebuilding the site.</li>
+<li><a href="./AI-Use.html">AI-use record</a></li>
+<li><strong>Other sources:</strong> <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html">R documentation for <code>lm()</code></a> for the regression models and <a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">dplyr documentation for joins</a> for combining the dataset tables.</li>
+</ul>
 
 
 </section>

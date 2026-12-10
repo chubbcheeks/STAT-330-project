@@ -116,6 +116,6 @@
     "href": "index.html#data-and-code",
     "title": "Pricing the Market: Predicting E-Commerce Sales Volume Using Product Ratings and Price Points",
     "section": "Data and code",
-    "text": "Data and code"
+    "text": "Data and code\n\nData: Brazilian E-Commerce Public Dataset by Olist. The analysis uses the orders, order items, products, and order reviews tables. To reproduce it, use the CSV files in the repository’s data/ folder. If downloading fresh copies from Kaggle, follow the README instructions for creating review_scores.csv.\nRepository: STAT-330-project on GitHub. The repository contains the Quarto source, data files, and instructions for rebuilding the site.\nAI-use record\nOther sources: R documentation for lm() for the regression models and dplyr documentation for joins for combining the dataset tables."
   }
 ]
