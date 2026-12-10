@@ -278,8 +278,7 @@ The most important limitation is that sales and reviews were measured over the s
 A valuable next step would be to use historical ratings and review counts to predict sales in a subsequent time period. This would provide a more realistic evaluation of the model's usefulness for inventory planning, product selection, and business decision-making.
 
 ## Data and code
-
-- **Data:** Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.
-- **Repository:** Replace with your repository URL.
+- **Data:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data). The analysis uses the orders, order items, products, and order reviews tables. To reproduce it, use the CSV files in the repository’s `data/` folder. If downloading fresh copies from Kaggle, follow the README instructions for creating `review_scores.csv`.
+- **Repository:** [STAT-330-project on GitHub](https://github.com/chubbcheeks/STAT-330-project). The repository contains the Quarto source, data files, and instructions for rebuilding the site.
 - [AI-use record](AI-Use.qmd)
-- **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
+- **Other sources:** [R documentation for `lm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) for the regression models and [dplyr documentation for joins](https://dplyr.tidyverse.org/reference/mutate-joins.html) for combining the dataset tables.
