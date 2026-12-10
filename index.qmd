@@ -11,7 +11,9 @@ description: "Using regression modeling on online marketplace data, this project
 Our research question is: How do product rating averages and review counts predict the total sales volume of e-commerce listings, holding product price and category constant? The main audience we would bring in for this particular research question would be the big e-commerce companies that want to know if product ratings and review counts actually help predict the total amount of sales they could have. This can help them decide whether or not to keep producing the higher rated listings rather than just looking at the dollar amount that each product is. We found our data at kaggle with our observational unit being dollars. Our response is total sales of e-commerce listings with the most important predictors being product ratings and review counts. One limitation that we see in our data is that some higher sales volume usually produces more reviews, meaning that some past products that were popular may drive the data rather than purely driving future sales.
 
 ```{r}
-library(tidyverse)
+#| warning: false
+suppressPackageStartupMessages(library(tidyverse))
+options(readr.show_col_types = FALSE)
 
 products <- read_csv("data/olist_products_dataset.csv")
 orders <- read_csv("data/olist_orders_dataset.csv")
