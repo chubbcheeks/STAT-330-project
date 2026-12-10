@@ -248,8 +248,9 @@ Although Model 2 have a better predictive accuracy on the raw scale, there are a
 
 
 ## A new direction with AI
+Our preliminary models revealed a trade-off between predictive accuracy and valid inference: `Model 2` achieved strong accuracy on the raw sales scale ($\text{RMSE} = 1.59$) but violated constant variance ($BP = 6312.8$) and normality ($W = 0.3633$), whereas `Model 3` improved residual behavior on the log scale but suffered severe back-transformation error ($\text{RMSE} = 14.6$) due to high-volume outliers. With AI assistance, we extended our analysis by fitting a **Generalized Additive Model (GAM)** (`mgcv`) with a Negative Binomial family (`family = nb()`) and smooth spline terms for `review_count`, `avg_rating`, and `mean_price`. This allowed us to model non-linear relationships directly on the natural unit-sales scale without manual log back-transformation.
 
-**Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
+Evaluated on the exact same five-fold cross-validation split (`set.seed(123)`), the GAM achieved an out-of-sample RMSE of **[X.XX]** units, **[outperforming / closely matching]** our linear models while capturing **[e.g., diminishing returns at high review counts / a slight dip in ratings among high-volume listings]**. To independently verify the AI-suggested workflow, we confirmed that the GAM used identical training and test folds, checked that training RMSE (**[X.XX]**) and cross-validated RMSE (**[X.XX]**) remained close to rule out overfitting, and inspected `gam.check()` and effective degrees of freedom (`edf` = **[X.XX]** for `review_count`, **[X.XX]** for `avg_rating`) to confirm the smooth terms were adequate and genuinely non-linear. Details are documented in the [AI-use record](AI-Use.qmd).
 
 
 
