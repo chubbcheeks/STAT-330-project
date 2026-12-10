@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Natalie Ang and Caleb Miramontes">
-<meta name="dcterms.date" content="2026-12-08">
+<meta name="dcterms.date" content="2026-12-10">
 <meta name="description" content="Using regression modeling on online marketplace data, this project isolates the effects of customer ratings and review volume on total sales across price points and categories.">
 
 <title>Pricing the Market: Predicting E-Commerce Sales Volume Using Product Ratings and Price Points – Olist Sales Case Study</title>
@@ -128,7 +128,7 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.qmd"> 
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
 <span class="menu-text">Case Study</span></a>
   </li>  
   <li class="nav-item">
@@ -152,9 +152,13 @@ window.Quarto = {
    
   <ul>
   <li><a href="#the-question" id="toc-the-question" class="nav-link active" data-scroll-target="#the-question">The question</a></li>
+  <li><a href="#head" id="toc-head" class="nav-link" data-scroll-target="#head">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</a>
+  <ul class="collapse">
   <li><a href="#a-new-direction-with-ai" id="toc-a-new-direction-with-ai" class="nav-link" data-scroll-target="#a-new-direction-with-ai">A new direction with AI</a></li>
   <li><a href="#what-this-means" id="toc-what-this-means" class="nav-link" data-scroll-target="#what-this-means">What this means</a></li>
   <li><a href="#data-and-code" id="toc-data-and-code" class="nav-link" data-scroll-target="#data-and-code">Data and code</a></li>
+  </ul></li>
+  <li><a href="#head-1" id="toc-head-1" class="nav-link" data-scroll-target="#head-1">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</a></li>
   </ul>
 </nav>
     </div>
@@ -186,7 +190,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 8, 2026</p>
+      <p class="date">December 10, 2026</p>
     </div>
   </div>
   
@@ -362,7 +366,7 @@ F-statistic: 35.19 on 1 and 32182 DF,  p-value: 3.021e-09</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -600,7 +604,7 @@ plot(model3, which = 1:2)</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -672,14 +676,24 @@ W = 0.7201, p-value &lt; 2.2e-16</code></pre>
 </div>
 </div>
 <p>Although Model 2 have a better predictive accuracy on the raw scale, there are a few violations of linear regression assumptions. In the Residuals vs.&nbsp;Fitted plot for Model 2, residuals fan out as fitted sales increase, and the Q-Q plot shows big difference from the diagonal line in both tails. The Breusch-Pagan test strongly rejects constant variance (<span class="math inline">\(BP = 6312.8\)</span>, <span class="math inline">\(df = 13\)</span>, <span class="math inline">\(p &lt; 2.2 \times 10^{-16}\)</span>), and the Shapiro-Wilk test rejects normality (<span class="math inline">\(W = 0.3633\)</span>, <span class="math inline">\(p &lt; 2.2 \times 10^{-16}\)</span>). Applying log transformations in Model 3 compresses the residual spread (reducing the residual standard error to <span class="math inline">\(0.2465\)</span> on the log scale) and visibly reduced the funneling pattern in the Residuals vs.&nbsp;Fitted plot. Both test statistics improved the Breusch-Pagan by nearly an order of magnitude (<span class="math inline">\(BP = 791.78\)</span>, <span class="math inline">\(p &lt; 2.2 \times 10^{-16}\)</span>) and the Shapiro-Wilk statistic doubled (<span class="math inline">\(W = 0.7201\)</span>, <span class="math inline">\(p &lt; 2.2 \times 10^{-16}\)</span>). Overall, the log transformation substantially improved residual behavior for inference, allowing coefficients like log(mean_price) to be interpreted as elasticities.</p>
-<p><strong>Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.</strong></p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<pre class="r cell-code"><code># Analysis code for this part.</code></pre>
-</details>
-</div>
 </section>
+<section id="head" class="level1">
+<h1>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</h1>
+<blockquote class="blockquote">
+<blockquote class="blockquote">
+<blockquote class="blockquote">
+<blockquote class="blockquote">
+<blockquote class="blockquote">
+<blockquote class="blockquote">
+<blockquote class="blockquote">
+<p>aa5fee1 (Publish updated data and code section)</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
 <section id="a-new-direction-with-ai" class="level2">
 <h2 class="anchored" data-anchor-id="a-new-direction-with-ai">A new direction with AI</h2>
 <p><strong>Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.</strong></p>
@@ -689,25 +703,38 @@ W = 0.7201, p-value &lt; 2.2e-16</code></pre>
 <pre class="r cell-code"><code># Implement the verified extension or show its most useful result.</code></pre>
 </details>
 </div>
-<p>Details are in the <a href="AI-Use.html">AI-use record</a>.</p>
+<p>Details are in the <a href="./AI-Use.html">AI-use record</a>.</p>
 </section>
 <section id="what-this-means" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-means">What this means</h2>
 <p><strong>Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.</strong></p>
-<p>Our analysis suggests that customer review count is a useful predictor of observed e-commerce sales volume, while average product rating has a comparatively small practical association with sales after controlling for review count, price, and category.</p>
-<p>The multiple regression model substantially outperformed the price-only baseline, reducing cross-validated RMSE by approximately 85.1%. Although average rating was statistically significant under conventional regression inference, its estimated effect was small, demonstrating that statistical significance does not necessarily imply practical importance.</p>
-<p>For e-commerce businesses, review activity may provide useful information about existing product popularity. However, our findings do not establish that generating additional reviews or increasing product ratings will directly increase sales.</p>
-<p>The most important limitation is that sales and reviews were measured over the same observation period. Higher sales may generate more reviews, making review count less reliable as an independent predictor of future sales. Additionally, the observational nature of the dataset prevents causal conclusions.</p>
-<p>A valuable next step would be to use historical ratings and review counts to predict sales in a subsequent time period. This would provide a more realistic evaluation of the model’s usefulness for inventory planning, product selection, and business decision-making.</p>
+<p>Our analysis shows that customer review count is a useful predictor for the observed e-commerce sales volume, while average product rating has a small relationship with sales after controlling for review count, price, and category.</p>
+<p>The multiple regression model outperformed the price-only baseline, reducing cross-validated RMSE by approximately 85.1%. Although average rating was under the regression inference, its estimated effect was small, showing that significance does not necessarily mean importance.</p>
+<p>For e-commerce businesses, review activity may be useful for product popularity. However, our findings do not show that having additional reviews or increasing product ratings will help with the increase of sales.</p>
+<p>The most important limitation is that sales and reviews were measured over the same observation period. Higher sales may generate more reviews, making review count less reliable as an independent predictor.</p>
+<p>The next step would be using past ratings and review counts to predict sales in a certain time period. This would provide a more realistic evaluation of the model’s usefulness for inventory planning, product selection, and business decision-making.</p>
 </section>
 <section id="data-and-code" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-code">Data and code</h2>
-<ul>
-<li><strong>Data:</strong> Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.</li>
-<li><strong>Repository:</strong> Replace with your repository URL.</li>
-<li><a href="AI-Use.html">AI-use record</a></li>
-<li><strong>Other sources:</strong> Cite package documentation, articles, code, and other sources that materially informed the work.</li>
-</ul>
+</section>
+</section>
+<section id="head-1" class="level1">
+<h1>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</h1>
+<blockquote class="blockquote">
+<blockquote class="blockquote">
+<blockquote class="blockquote">
+<blockquote class="blockquote">
+<blockquote class="blockquote">
+<blockquote class="blockquote">
+<blockquote class="blockquote">
+<p>aa5fee1 (Publish updated data and code section) - <strong>Data:</strong> <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data">Brazilian E-Commerce Public Dataset by Olist</a>. The analysis uses the orders, order items, products, and order reviews tables. To reproduce it, use the CSV files in the repository’s <code>data/</code> folder. If downloading fresh copies from Kaggle, follow the README instructions for creating <code>review_scores.csv</code>. - <strong>Repository:</strong> <a href="https://github.com/chubbcheeks/STAT-330-project">STAT-330-project on GitHub</a>. The repository contains the Quarto source, data files, and instructions for rebuilding the site. - <a href="./AI-Use.html">AI-use record</a> - <strong>Other sources:</strong> <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html">R documentation for <code>lm()</code></a> for the regression models and <a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">dplyr documentation for joins</a> for combining the dataset tables.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
 
 
 </section>

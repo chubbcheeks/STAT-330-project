@@ -245,6 +245,10 @@ shapiro.test(sample(residuals(model3),
 
 Although Model 2 have a better predictive accuracy on the raw scale, there are a few violations of linear regression assumptions. In the Residuals vs. Fitted plot for Model 2, residuals fan out as fitted sales increase, and the Q-Q plot shows big difference from the diagonal line in both tails. The Breusch-Pagan test strongly rejects constant variance ($BP = 6312.8$, $df = 13$, $p < 2.2 \times 10^{-16}$), and the Shapiro-Wilk test rejects normality ($W = 0.3633$, $p < 2.2 \times 10^{-16}$). Applying log transformations in Model 3 compresses the residual spread (reducing the residual standard error to $0.2465$ on the log scale) and visibly reduced the funneling pattern in the Residuals vs. Fitted plot. Both test statistics improved the Breusch-Pagan by nearly an order of magnitude ($BP = 791.78$, $p < 2.2 \times 10^{-16}$) and the Shapiro-Wilk statistic doubled ($W = 0.7201$, $p < 2.2 \times 10^{-16}$). Overall, the log transformation substantially improved residual behavior for inference, allowing coefficients like log(mean_price) to be interpreted as elasticities.
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> aa5fee1 (Publish updated data and code section)
 
 ## A new direction with AI
 
@@ -273,6 +277,10 @@ The most important limitation is that sales and reviews were measured over the s
 The next step would be using past ratings and review counts to predict sales in a certain time period. This would provide a more realistic evaluation of the model's usefulness for inventory planning, product selection, and business decision-making.
 
 ## Data and code
+<<<<<<< HEAD
+=======
+
+>>>>>>> aa5fee1 (Publish updated data and code section)
 - **Data:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data). The analysis uses the orders, order items, products, and order reviews tables. To reproduce it, use the CSV files in the repository’s `data/` folder. If downloading fresh copies from Kaggle, follow the README instructions for creating `review_scores.csv`.
 - **Repository:** [STAT-330-project on GitHub](https://github.com/chubbcheeks/STAT-330-project). The repository contains the Quarto source, data files, and instructions for rebuilding the site.
 - [AI-use record](AI-Use.qmd)
