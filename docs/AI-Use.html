@@ -6,10 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Replace with all group members’ names">
+<meta name="author" content="Natalie Ang and Caleb Miramontes">
 <meta name="description" content="A concise record of AI-supported work on this project.">
 
-<title>AI Use and Verification – Olist Sales Case Study</title>
+<title>AI Use and Verification</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -32,7 +32,6 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -49,11 +48,11 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-4522890dccd24f86e97f10ce15c51ff6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
+  "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
+  "panel-placement": "start",
+  "type": "textbox",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -80,40 +79,11 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="quarto-light">
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
-      <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Olist Sales Case Study</span>
-    </a>
-  </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Case Study</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./ai-use.qmd"> 
-<span class="menu-text">AI Use</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
-</div>
-      </div> <!-- /container-fluid -->
-    </nav>
-</header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
@@ -150,7 +120,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Replace with all group members’ names </p>
+             <p>Natalie Ang and Caleb Miramontes </p>
           </div>
   </div>
     
@@ -163,7 +133,6 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This page is a work log, not a second report. Short bullets are welcome. It is separate from the final case study and does not count toward the 750 to 1,000 word range.</p>
 <section id="starting-point" class="level2">
 <h2 class="anchored" data-anchor-id="starting-point">Starting point</h2>
 <p><strong>AI system and date:</strong> Gemini, December 8, 2026</p>
@@ -175,9 +144,6 @@ ul.task-list li input[type="checkbox"] {
 <p>Paste the exact prompts that shaped the extension. Include the customized extension-selection prompt from the checkpoint and any important implementation follow-ups. Delete unused prompt blocks.</p>
 <blockquote class="blockquote">
 <p>I am creating a regression case study in R and Quarto. My question is How do product rating averages and review counts predict the total sales volume of e-commerce listings, holding product price and category constant?. The response is total sales of e-commerce listings, the main predictors are product ratings and review counts, and my course-based core model is log transformed. My main result so far is Review count is the dominant driver of raw sales volume. I found this limitation or opportunity: Heteroscedasticity-Consistent Inference + Quantile Regression (Best Fit for Your Residual Diagnostics). Suggest three feasible extensions that keep the core analysis connected to regression methods taught in my class. One option may be a model not taught in class used as a comparator. For each, explain how it strengthens the same research question, how its result would enter the final case study, the implementation steps, and two ways I could verify it. Do not choose for me.</p>
-</blockquote>
-<blockquote class="blockquote">
-<p>Replace with another exact prompt, if needed.</p>
 </blockquote>
 </section>
 <section id="my-decisions" class="level2">
@@ -193,14 +159,14 @@ ul.task-list li input[type="checkbox"] {
 <section id="independent-verification" class="level2">
 <h2 class="anchored" data-anchor-id="independent-verification">Independent verification</h2>
 <ol type="1">
-<li><strong>Check and result:</strong> Replace with an official source, diagnostic, simulation, manual calculation, comparison with a known method, or another suitable check.</li>
-<li><strong>Check and result:</strong> Replace with a different check and what you learned.</li>
+<li><strong>Check and result:</strong> We did an overfitting check. We compared the Generalized Additive Model’s RMSE to the 5 fold cross-validation RMSE. This tested whether or not the GAM was actually learning patters in e-commerce or just following trends from outliers.</li>
+<li><strong>Check and result:</strong> Another check that we did was a basis dimension and residual diagnostic test. We learned that this type of check helps to check if our dimensions are large enough and also checking the effective degrees of freedom so we understand if the relationship is genuinely non-linear.</li>
 </ol>
 <p>Link or cite verification sources where appropriate. A second AI response does not count as independent verification.</p>
 </section>
 <section id="remaining-limitation" class="level2">
 <h2 class="anchored" data-anchor-id="remaining-limitation">Remaining limitation</h2>
-<p><strong>State one important uncertainty, failure mode, or limitation that remains.</strong></p>
+<p>While our Negative Binomial GAM fixed the non-linearity and back-transformation issues from our linear models, two key limitations remain. First, because this is observational data, we cannot prove causality—higher sales naturally lead to more reviews over time. Second, because extreme high-volume bestsellers are rare in the dataset, the model’s predictions at very high review counts have wider uncertainty and remain sensitive to individual outliers.</p>
 </section>
 <section id="other-ai-use-if-any" class="level2">
 <h2 class="anchored" data-anchor-id="other-ai-use-if-any">Other AI use, if any</h2>

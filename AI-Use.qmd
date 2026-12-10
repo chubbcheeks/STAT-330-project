@@ -1,10 +1,9 @@
 ---
 title: "AI Use and Verification"
 description: "A concise record of AI-supported work on this project."
-author: "Replace with all group members' names"
+author: "Natalie Ang and Caleb Miramontes"
 ---
 
-This page is a work log, not a second report. Short bullets are welcome. It is separate from the final case study and does not count toward the 750 to 1,000 word range.
 
 ## Starting point
 
@@ -20,7 +19,7 @@ Paste the exact prompts that shaped the extension. Include the customized extens
 
 > I am creating a regression case study in R and Quarto. My question is How do product rating averages and review counts predict the total sales volume of e-commerce listings, holding product price and category constant?. The response is total sales of e-commerce listings, the main predictors are product ratings and review counts, and my course-based core model is log transformed. My main result so far is Review count is the dominant driver of raw sales volume. I found this limitation or opportunity: Heteroscedasticity-Consistent Inference + Quantile Regression (Best Fit for Your Residual Diagnostics). Suggest three feasible extensions that keep the core analysis connected to regression methods taught in my class. One option may be a model not taught in class used as a comparator. For each, explain how it strengthens the same research question, how its result would enter the final case study, the implementation steps, and two ways I could verify it. Do not choose for me.
 
-> Replace with another exact prompt, if needed.
+
 
 ## My decisions
 

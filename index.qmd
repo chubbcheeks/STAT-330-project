@@ -74,7 +74,8 @@ Although the baseline model allows us to see the relationship between price and 
 
 **Model selection using cross validation**
 
-```{model2 <- lm(}
+```{r}
+model2 <- lm(
   total_sales ~ avg_rating +
     review_count + mean_price + category,
   data = analysis_data
@@ -245,12 +246,11 @@ shapiro.test(sample(residuals(model3),
 
 Although Model 2 have a better predictive accuracy on the raw scale, there are a few violations of linear regression assumptions. In the Residuals vs. Fitted plot for Model 2, residuals fan out as fitted sales increase, and the Q-Q plot shows big difference from the diagonal line in both tails. The Breusch-Pagan test strongly rejects constant variance ($BP = 6312.8$, $df = 13$, $p < 2.2 \times 10^{-16}$), and the Shapiro-Wilk test rejects normality ($W = 0.3633$, $p < 2.2 \times 10^{-16}$). Applying log transformations in Model 3 compresses the residual spread (reducing the residual standard error to $0.2465$ on the log scale) and visibly reduced the funneling pattern in the Residuals vs. Fitted plot. Both test statistics improved the Breusch-Pagan by nearly an order of magnitude ($BP = 791.78$, $p < 2.2 \times 10^{-16}$) and the Shapiro-Wilk statistic doubled ($W = 0.7201$, $p < 2.2 \times 10^{-16}$). Overall, the log transformation substantially improved residual behavior for inference, allowing coefficients like log(mean_price) to be interpreted as elasticities.
 
-
-
 ## A new direction with AI
+
 Our preliminary models revealed a trade-off between predictive accuracy and valid inference: `Model 2` achieved strong accuracy on the raw sales scale ($\text{RMSE} = 1.59$) but violated constant variance ($BP = 6312.8$) and normality ($W = 0.3633$), whereas `Model 3` improved residual behavior on the log scale but suffered severe back-transformation error ($\text{RMSE} = 14.6$) due to high-volume outliers. With AI assistance, we extended our analysis by fitting a **Generalized Additive Model (GAM)** (`mgcv`) with a Negative Binomial family (`family = nb()`) and smooth spline terms for `review_count`, `avg_rating`, and `mean_price`. This allowed us to model non-linear relationships directly on the natural unit-sales scale without manual log back-transformation.
 
-Evaluated on the exact same five-fold cross-validation split (`set.seed(123)`), the GAM achieved an out-of-sample RMSE of **[X.XX]** units, **[outperforming / closely matching]** our linear models while capturing **[e.g., diminishing returns at high review counts / a slight dip in ratings among high-volume listings]**. To independently verify the AI-suggested workflow, we confirmed that the GAM used identical training and test folds, checked that training RMSE (**[X.XX]**) and cross-validated RMSE (**[X.XX]**) remained close to rule out overfitting, and inspected `gam.check()` and effective degrees of freedom (`edf` = **[X.XX]** for `review_count`, **[X.XX]** for `avg_rating`) to confirm the smooth terms were adequate and genuinely non-linear. Details are documented in the [AI-use record](AI-Use.qmd).
+Evaluated on the exact same five-fold cross-validation split (set.seed(123)), the GAM achieved an out-of-sample RMSE of 115,464 units, largely underperforming our linear models. To independently verify the AI-suggested workflow, we confirmed that the GAM used identical training and test folds and inspected the effective degrees of freedom (edf = 6.993 for review_count, 3.984 for avg_rating), which indicated that the fitted smooths were nonlinear. Details are documented in the [AI-use record](AI-Use.qmd).
 
 
 
@@ -297,6 +297,7 @@ plot(gam_model, select = 2, shade = TRUE, main = "Effect of Review Count", xlab 
 plot(gam_model, select = 3, shade = TRUE, main = "Effect of Mean Price", xlab = "Mean Price (BRL)")
 par(mfrow = c(1, 1))
 ```
+
 
 Details are in the [AI-use record](AI-Use.qmd).
 
